@@ -286,6 +286,41 @@ footer{
 
 <a class="float" href="https://wa.me/905360160343" target="_blank">واتساب 💬</a>
 
+
+<script src="settings.js"></script>
+<script>
+(function () {
+  const s = SITE_SETTINGS;
+
+  document.title = s.name + " | كهربائي سيارات";
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+    a.href = "https://wa.me/" + s.whatsapp;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+
+    if (a.textContent.includes("+90 536")) {
+      a.textContent = s.phone + " ↗";
+    }
+  });
+
+  document.querySelectorAll('meta[name="description"]').forEach(m => {
+    m.content = s.name + " لكهرباء السيارات. للتواصل عبر واتساب.";
+  });
+
+  const walker = document.createTreeWalker(
+    document.body, NodeFilter.SHOW_TEXT
+  );
+
+  while (walker.nextNode()) {
+    walker.currentNode.textContent =
+      walker.currentNode.textContent
+        .replaceAll("معلم علي إبراهيم الجسرية", s.name)
+        .replaceAll("ريف حلب الغربي، بين جمعية أولي الألباب وكفر جوم", s.location);
+  }
+})();
+</script>
+
 </body>
 </html>
 

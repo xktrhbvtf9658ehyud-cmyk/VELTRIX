@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="الزعيم أبو عبدالله للاتصالات - بيع الموبايلات في صلاح الدين، حلب.">
+<title>الزعيم أبو عبدالله للاتصالات</title>
+
+<style>
+:root {
+  --bg:#0c1422;
+  --panel:#142238;
+  --gold:#e9b84c;
+  --gold2:#ffda83;
+  --text:#f7f8fc;
+  --muted:#aebbd0;
+  --green:#20c878;
+  --border:rgba(255,255,255,.1);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
+}
+a {color:inherit;text-decoration:none}
+button,input {font:inherit}
+.container {width:min(1120px,92%);margin:auto}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(12,20,34,.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.navbar {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo {
+  font-size:21px;
+  font-weight:900;
+  color:var(--gold);
+}
+.logo span {
+  display:inline-grid;
+  place-items:center;
+  background:var(--gold);
+  color:#111827;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  margin-left:7px;
+}
+nav {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+nav a {color:var(--muted);font-size:14px}
+nav a:hover {color:var(--gold)}
+.menu {
+  display:none;
+  border:1px solid var(--border);
+  background:none;
+  color:white;
+  padding:7px 12px;
+  border-radius:9px;
+  font-size:22px;
+}
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:12px 21px;
+  border:0;
+  border-radius:10px;
+  background:var(--gold);
+  color:#171717;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+.btn:hover {transform:translateY(-3px)}
+.btn-green {background:var(--green);color:white}
+.hero {
+  min-height:520px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:35px;
+  padding-top:65px;
+  padding-bottom:65px;
+}
+.eyebrow {
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:13px;
+}
+.hero h1 {
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.4;
+  margin-bottom:18px;
+}
+.hero h1 span {color:var(--gold)}
+.hero p {color:var(--muted);margin-bottom:25px}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual {
+  min-height:330px;
+  border-radius:28px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(circle at 30% 20%,rgba(233,184,76,.2),transparent 40%),
+    linear-gradient(140deg,#1b304c,#111a2a);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  position:relative;
+}
+.phone {
+  width:145px;
+  height:255px;
+  border:6px solid #283448;
+  border-radius:28px;
+  background:linear-gradient(145deg,#e9b84c,#7b5520);
+  box-shadow:0 15px 50px #0008;
+  display:grid;
+  place-items:center;
+  transform:rotate(-8deg);
+}
+.phone::before {
+  content:"";
+  width:48px;
+  height:7px;
+  background:#283448;
+  border-radius:10px;
+  position:absolute;
+  top:10px;
+}
+.phone span {
+  font-size:42px;
+  font-weight:bold;
+  color:#111827;
+}
+.hero-sticker {
+  position:absolute;
+  bottom:20px;
+  right:20px;
+  background:#ffffff15;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:8px 15px;
+  font-size:13px;
+}
+section {padding:75px 0}
+.section-head {
+  text-align:center;
+  max-width:680px;
+  margin:0 auto 35px;
+}
+.section-head h2 {
+  font-size:clamp(26px,4vw,37px);
+  margin-bottom:10px;
+}
+.section-head p {color:var(--muted)}
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.product {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  transition:.25s;
+}
+.product:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+}
+.product-visual {
+  min-height:190px;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle,rgba(233,184,76,.2),transparent 65%),
+    #182a42;
+}
+.product-phone {
+  width:82px;
+  height:145px;
+  border:5px solid #64748b;
+  border-radius:18px;
+  background:linear-gradient(145deg,#d9e4f1,#7388a8);
+  display:grid;
+  place-items:center;
+  color:#192337;
+  font-size:24px;
+  font-weight:bold;
+}
+.product-content {padding:20px}
+.product-content h3 {font-size:20px;margin-bottom:7px}
+.product-content p {color:var(--muted);font-size:13px}
+.product-price {
+  color:var(--gold);
+  font-weight:bold;
+  margin:12px 0;
+}
+.product-content .btn {width:100%}
+.sample-note {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:20px;
+}
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.feature {
+  background:var(--panel);
+  padding:25px;
+  border-radius:16px;
+  border:1px solid var(--border);
+}
+.feature .icon {font-size:30px}
+.feature h3 {margin:10px 0}
+.feature p {color:var(--muted);font-size:14px}
+.about {
+  background:linear-gradient(135deg,#142238,#101827);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:35px;
+}
+.about p {color:var(--muted);margin-top:12px}
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.contact-card {
+  background:var(--panel);
+  padding:27px;
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.contact-card p {color:var(--muted);margin:12px 0}
+.contact-card .btn {margin-top:15px}
+.map-link {
+  display:inline-block;
+  margin-top:15px;
+  color:var(--gold);
+  text-decoration:underline;
+}
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+.float-whatsapp {
+  position:fixed;
+  left:18px;
+  bottom:20px;
+  z-index:99;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  box-shadow:0 5px 20px #0007;
+}
+.search {
+  width:100%;
+  max-width:500px;
+  display:block;
+  margin:0 auto 25px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:white;
+  padding:14px;
+  border-radius:12px;
+  outline:none;
+}
+.search:focus {border-color:var(--gold)}
+@media(max-width:800px) {
+  .menu {display:block}
+  nav {
+    display:none;
+    position:absolute;
+    top:75px;
+    right:0;
+    left:0;
+    padding:20px;
+    background:#101827;
+    flex-direction:column;
+    align-items:stretch;
+  }
+  nav.open {display:flex}
+  .navbar>.btn {display:none}
+  .hero {grid-template-columns:1fr}
+  .hero-visual {min-height:260px}
+  .products,.features {grid-template-columns:1fr 1fr}
+  .contact-grid {grid-template-columns:1fr}
+}
+@media(max-width:520px) {
+  .products,.features {grid-template-columns:1fr}
+  section {padding:55px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#home"><span>ز</span> الزعيم</a>
+
+    <button class="menu" id="menuButton" aria-label="القائمة">☰</button>
+
+    <nav id="navigation">
+      <a href="#home">الرئيسية</a>
+      <a href="#products">الموبايلات</a>
+      <a href="#features">مميزاتنا</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">موقع المحل</a>
+    </nav>
+
+    <a class="btn" href="#products">تصفح الأجهزة</a>
+  </div>
+</header>
+
+<main>
+
+<section class="container hero" id="home">
+  <div>
+    <div class="eyebrow">📱 الزعيم أبو عبدالله للاتصالات</div>
+    <h1>عالم الموبايلات<br><span>بين إيديك</span></h1>
+    <p>
+      أهلاً وسهلاً بكم في محل الزعيم أبو عبدالله للاتصالات.
+      تصفح الأجهزة واستفسر عن الموديلات والأسعار والتوفر
+      من خلال التواصل معنا مباشرة.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="#products">شاهد الأجهزة</a>
+      <a class="btn btn-green"
+         href="https://wa.me/963959346139"
+         target="_blank" rel="noopener">تواصل واتساب</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone"><span>ZA</span></div>
+    <div class="hero-sticker">الزعيم أبو عبدالله للاتصالات</div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">منتجاتنا</div>
+      <h2>تصفح الموبايلات</h2>
+      <p>ابحث عن الجهاز الذي تريده واستفسر عن سعره وتوفره.</p>
+    </div>
+
+    <input class="search" id="searchInput"
+      type="search" placeholder="ابحث عن اسم الهاتف...">
+
+    <div class="products" id="productList">
+
+      <article class="product" data-name="سامسونج">
+        <div class="product-visual">
+          <div class="product-phone">S</div>
+        </div>
+        <div class="product-content">
+          <h3>هواتف سامسونج</h3>
+          <p>استفسر عن الموديلات المتوفرة والمواصفات.</p>
+          <div class="product-price">السعر عند الاستفسار</div>
+          <a class="btn"
+             href="https://wa.me/963959346139?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%87%D9%88%D8%A7%D8%AA%D9%81%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC"
+             target="_blank" rel="noopener">اسأل عن الجهاز</a>
+        </div>
+      </article>
+
+      <article class="product" data-name="آيفون ابل">
+        <div class="product-visual">
+          <div class="product-phone"></div>
+        </div>
+        <div class="product-content">
+          <h3>هواتف آيفون</h3>
+          <p>استفسر عن الإصدارات والمواصفات المتوفرة.</p>
+          <div class="product-price">السعر عند الاستفسار</div>
+          <a class="btn"
+             href="https://wa.me/963959346139?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%87%D9%88%D8%A7%D8%AA%D9%81%20%D8%A2%D9%8A%D9%81%D9%88%D9%86"
+             target="_blank" rel="noopener">اسأل عن الجهاز</a>
+        </div>
+      </article>
+
+      <article class="product" data-name="شاومي ريدمي">
+        <div class="product-visual">
+          <div class="product-phone">Mi</div>
+        </div>
+        <div class="product-content">
+          <h3>هواتف شاومي</h3>
+          <p>استفسر عن أجهزة شاومي وريدمي المتوفرة.</p>
+          <div class="product-price">السعر عند الاستفسار</div>
+          <a class="btn"
+             href="https://wa.me/963959346139?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%87%D9%88%D8%A7%D8%AA%D9%81%20%D8%B4%D8%A7%D9%88%D9%85%D9%8A"
+             target="_blank" rel="noopener">اسأل عن الجهاز</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="sample-note">
+      أسماء الفئات المعروضة أمثلة أولية. يرجى التواصل لمعرفة الأجهزة
+      الموجودة فعلياً والأسعار الحالية.
+    </p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">لماذا تتواصل معنا؟</div>
+      <h2>خدمتنا تبدأ من سؤالك</h2>
+      <p>نسعى لتقديم معلومات واضحة عن الأجهزة قبل الشراء.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <div class="icon">📱</div>
+        <h3>مجموعة أجهزة</h3>
+        <p>استفسر عن الموديلات والعلامات التجارية المتوفرة.</p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">💬</div>
+        <h3>تواصل مباشر</h3>
+        <p>اسأل عن السعر والتفاصيل عبر واتساب.</p>
+      </article>
+
+      <article class="feature">
+        <div class="icon">📍</div>
+        <h3>موقع واضح</h3>
+        <p>المحل في منطقة صلاح الدين بمدينة حلب.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about">
+      <div class="eyebrow">من نحن</div>
+      <h2>الزعيم أبو عبدالله للاتصالات</h2>
+      <p>
+        محل متخصص ببيع الموبايلات.
+        يمكنك التواصل معنا للاستفسار عن الأجهزة والموديلات
+        والأسعار والتوفر قبل زيارة المحل.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">تواصل معنا</div>
+      <h2>نحن بانتظار استفسارك</h2>
+      <p>تواصل معنا لمعرفة تفاصيل الأجهزة المتوفرة.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>📍 عنوان المحل</h3>
+        <p>صلاح الدين – حلب – سوريا</p>
+        <a class="map-link"
+           href="https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%AD%D9%84%D8%A8%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A7"
+           target="_blank" rel="noopener">افتح البحث عن الموقع على الخريطة ←</a>
+      </div>
+
+      <div class="contact-card">
+        <h3>💬 واتساب المحل</h3>
+        <p>+963 959 346 139</p>
+        <p>للاستفسار عن الأسعار والموديلات والتوفر.</p>
+        <a class="btn btn-green"
+           href="https://wa.me/963959346139"
+           target="_blank" rel="noopener">راسلنا عبر واتساب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <h3 style="color:var(--gold);margin-bottom:8px">
+      الزعيم أبو عبدالله للاتصالات
+    </h3>
+    <p>صلاح الدين – حلب – سوريا</p>
+    <p>© <span id="year"></span> جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<a class="float-whatsapp"
+   href="https://wa.me/963959346139"
+   target="_blank" rel="noopener"
+   aria-label="تواصل عبر واتساب">✆</a>
+
+<script>
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
+
+menuButton.addEventListener("click", () => {
+  navigation.classList.toggle("open");
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const searchInput = document.getElementById("searchInput");
+const products = document.querySelectorAll(".product");
+
+searchInput.addEventListener("input", () => {
+  const search = searchInput.value.trim().toLowerCase();
+
+  products.forEach(product => {
+    const name = product.dataset.name.toLowerCase();
+    product.style.display = name.includes(search) ? "" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
+
